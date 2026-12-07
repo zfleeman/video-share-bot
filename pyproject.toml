@@ -1,0 +1,24 @@
+[project]
+name = "video-share-bot"
+version = "0.1.0"
+description = "Discord bot that reposts Instagram, TikTok, Facebook, and Reddit videos as files."
+requires-python = ">=3.13"
+dependencies = [
+    "discord.py==2.7.1",
+    "ffmpeg4discord==0.5.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.1.1",
+    "ruff==0.12.1",
+]
+
+[tool.ruff]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
