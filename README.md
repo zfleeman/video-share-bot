@@ -1,6 +1,6 @@
 # video-share-bot
 
-A Discord bot for people who don't have Instagram, TikTok, Facebook, or Reddit accounts. When someone posts a video link from one of those sites, the bot replies to the message with the video as a file, so everyone can watch it right in Discord.
+A Discord bot for people who don't have Instagram, TikTok, Facebook, Reddit, or X accounts. When someone posts a video link from one of those sites, the bot replies to the message with the video as a file, so everyone can watch it right in Discord.
 
 ## How it works
 
@@ -9,7 +9,7 @@ A Discord bot for people who don't have Instagram, TikTok, Facebook, or Reddit a
 3. If the file is over Discord's upload limit (`UPLOAD_LIMIT_MB`, 20 by default), the bot reacts with 🗜️ and shrinks it with [ffmpeg4discord](https://github.com/zfleeman/ffmpeg4discord). Videos longer than `MAX_COMPRESS_SECONDS` (3 minutes by default) are skipped, and an encode still running after `MAX_ENCODE_SECONDS` (5 minutes by default) is stopped. Either way the bot reacts with ❌.
 4. The bot replies to the message with only the video file. The reply doesn't ping the poster.
 
-The bot's reactions stay on the original message afterward, as a record of what it did. If any step fails, it also reacts with ❌, and the log says why. If the poster deletes their link message, the bot deletes its video reply too (unless the bot restarted in between, since it only remembers replies in memory).
+The bot's reactions stay on the original message afterward, as a record of what it did. If the post turns out to have no video (a text tweet, a photo post), the bot takes its ⏳ back off and does nothing else. If any step fails, it also reacts with ❌, and the log says why. If the poster deletes their link message, the bot deletes its video reply too (unless the bot restarted in between, since it only remembers replies in memory).
 
 The bot skips messages with more than one supported link, spoilered links (`||link||`), and links in angle brackets (`<link>`), since that's how people turn off an embed on purpose.
 
@@ -20,6 +20,7 @@ The bot skips messages with more than one supported link, spoilered links (`||li
 | Instagram reels and posts | No, for public posts. Add cookies if Instagram starts asking for a login. |
 | TikTok | No |
 | Facebook reels and videos | No, for public posts |
+| X (Twitter) | No, for public posts. Age-restricted posts need cookies. |
 | Reddit | **Yes.** Reddit blocks anonymous downloads, so the bot needs a `cookies.txt` (see below). |
 
 YouTube isn't included, since Discord already embeds it.

@@ -21,6 +21,11 @@ from bot import find_link
         "https://www.reddit.com/r/videos/comments/6rrwyj/that_small_heart_attack/",
         "https://www.reddit.com/r/videos/s/AbC123",
         "https://v.redd.it/abc123",
+        "https://x.com/captainamerica/status/719944021058060289",
+        "https://twitter.com/BrooklynNets/status/1349794411333394432?s=20",
+        "https://mobile.twitter.com/someone/status/1234567890",
+        "https://x.com/CTVJLaidlaw/status/1600649710662213632/video/1",
+        "https://twitter.com/i/web/status/1234567890",
     ],
 )
 def test_finds_supported_links(url):
@@ -33,6 +38,10 @@ def test_finds_supported_links(url):
         "https://www.youtube.com/watch?v=dQw4w9WgXcQ",  # Discord embeds these fine
         "https://www.instagram.com/someuser/",  # a profile, not a post
         "https://www.tiktok.com/@hankgreen1",
+        "https://x.com/captainamerica",  # a profile, not a post
+        "https://fxtwitter.com/someone/status/1234567890",  # fix-embed sites already play the video
+        "https://vxtwitter.com/someone/status/1234567890",
+        "https://fixupx.com/someone/status/1234567890",
         "no links here",
         "<https://www.instagram.com/reel/Chunk8-jurw/>",  # the poster turned off the embed
         "||https://www.instagram.com/reel/Chunk8-jurw/||",  # spoiler

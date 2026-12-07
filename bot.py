@@ -47,6 +47,7 @@ LINK_PATTERN = re.compile(
     r"|fb\.watch/\w+"
     r"|reddit\.com/(?:r/\w+/(?:comments|s)/\w+|comments/\w+)"
     r"|redd\.it/\w+"
+    r"|(?:twitter|x)\.com/(?:i/web|\w+)/status/\d+"
     r")[^\s<>|]*",
     re.IGNORECASE,
 )
@@ -58,6 +59,14 @@ def find_link(content: str) -> str | None:
         return None
     links = {m.rstrip(".,!?)'\"*_~") for m in LINK_PATTERN.findall(content)}
     return links.pop() if len(links) == 1 else None
+
+
+# How yt-dlp says a post has no video at all (a text tweet, a photo post), as opposed to a download failing.
+NO_VIDEO = re.compile(r"no video|no media", re.IGNORECASE)
+
+
+class NoVideoError(Exception):
+    """The post has no video, so there's nothing to share."""
 
 
 async def run(*args: str | Path, timeout: float = 300) -> tuple[int, str]:
@@ -102,6 +111,8 @@ async def download(link: str, folder: Path) -> Path | None:
         args += ["--cookies", COOKIES]
     code, out = await run(*args, link)
     if code != 0:
+        if NO_VIDEO.search(out):
+            raise NoVideoError(out.strip())
         log.warning("yt-dlp failed for %s: %s", link, out.strip())
     return next(folder.glob("video.*"), None)
 
@@ -146,6 +157,11 @@ class VideoShareBot(discord.Client):
             await message.add_reaction("⏳")
             try:
                 shared = await self.reply_with_video(message, link)
+            except NoVideoError as e:
+                log.info("No video in %s: %s", link, e)
+                with contextlib.suppress(discord.NotFound):  # not a failure, so just take the ⏳ back off
+                    await message.remove_reaction("⏳", self.user)
+                return
             except Exception:  # e.g. a 413 from Discord when the file is still too big
                 log.exception("Couldn't share %s", link)
                 shared = False

@@ -1,7 +1,7 @@
 [project]
 name = "video-share-bot"
 version = "0.1.0"
-description = "Discord bot that reposts Instagram, TikTok, Facebook, and Reddit videos as files."
+description = "Discord bot that replies to Instagram, TikTok, Facebook, Reddit, and X links with the video as a file."
 requires-python = ">=3.13"
 dependencies = [
     "discord.py==2.7.1",
